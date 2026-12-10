@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { createPixelTexture } from "../systems/createPixelTexture";
 
 type WasdKey = "w" | "a" | "s" | "d";
 
@@ -30,7 +31,17 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   private readonly wasd: Readonly<Record<WasdKey, Phaser.Input.Keyboard.Key>>;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
-    super(scene, x, y, Player.createTexture(scene));
+    super(
+      scene,
+      x,
+      y,
+      createPixelTexture(
+        scene,
+        PLAYER_TEXTURE_KEY,
+        PLAYER_PIXELS,
+        PLAYER_COLORS,
+      ),
+    );
 
     const keyboard: Phaser.Input.Keyboard.KeyboardPlugin | null =
       scene.input.keyboard;
@@ -76,48 +87,5 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     this.setVelocity(velocityX * PLAYER_SPEED, velocityY * PLAYER_SPEED);
-  }
-
-  private static createTexture(scene: Phaser.Scene): string {
-    if (scene.textures.exists(PLAYER_TEXTURE_KEY)) {
-      return PLAYER_TEXTURE_KEY;
-    }
-
-    const width: number | undefined = PLAYER_PIXELS[0]?.length;
-    if (width === undefined) {
-      throw new Error("Player pixel art must contain at least one row.");
-    }
-
-    const graphics: Phaser.GameObjects.Graphics = scene.make.graphics({
-      x: 0,
-      y: 0,
-    });
-
-    for (let y: number = 0; y < PLAYER_PIXELS.length; y += 1) {
-      const row: string = PLAYER_PIXELS[y] ?? "";
-      if (row.length !== width) {
-        throw new Error("Every player pixel-art row must have equal width.");
-      }
-
-      for (let x: number = 0; x < row.length; x += 1) {
-        const pixel: string = row[x] ?? "";
-        if (pixel === ".") {
-          continue;
-        }
-
-        const color: number | undefined = PLAYER_COLORS[pixel];
-        if (color === undefined) {
-          throw new Error(`Missing color for player pixel "${pixel}".`);
-        }
-
-        graphics.fillStyle(color);
-        graphics.fillRect(x, y, 1, 1);
-      }
-    }
-
-    graphics.generateTexture(PLAYER_TEXTURE_KEY, width, PLAYER_PIXELS.length);
-    graphics.destroy();
-
-    return PLAYER_TEXTURE_KEY;
   }
 }
