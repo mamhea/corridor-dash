@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { GameScene } from "./scenes/GameScene";
+import { WorldScene } from "./scenes/WorldScene";
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -7,7 +7,14 @@ const config: Phaser.Types.Core.GameConfig = {
   height: 576,
   parent: "app",
   backgroundColor: "#1a1a2e",
-  scene: [GameScene],
+  pixelArt: true,
+  physics: {
+    default: "arcade",
+    arcade: {
+      gravity: { x: 0, y: 0 },
+    },
+  },
+  scene: [WorldScene],
 };
 
 new Phaser.Game(config);
