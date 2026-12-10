@@ -1,8 +1,10 @@
 import Phaser from "phaser";
 import { Player } from "../entities/Player";
+import { WorldMap } from "../systems/WorldMap";
 
 export class WorldScene extends Phaser.Scene {
   private player!: Player;
+  private worldMap!: WorldMap;
 
   constructor() {
     super("WorldScene");
@@ -10,13 +12,20 @@ export class WorldScene extends Phaser.Scene {
 
   create(): void {
     this.cameras.main.setBackgroundColor("#1a1a2e");
-    this.physics.world.setBounds(0, 0, this.scale.width, this.scale.height);
+    this.worldMap = new WorldMap(this);
+    this.physics.world.setBounds(0, 0, WorldMap.WIDTH, WorldMap.HEIGHT);
 
     this.player = new Player(
       this,
-      this.scale.width / 2,
-      this.scale.height / 2,
+      WorldMap.WIDTH / 2,
+      WorldMap.HEIGHT / 2,
     );
+    this.player.setDepth(2);
+    this.physics.add.collider(this.player, this.worldMap.buildings);
+
+    this.cameras.main
+      .setBounds(0, 0, WorldMap.WIDTH, WorldMap.HEIGHT)
+      .startFollow(this.player, true, 0.08, 0.08);
 
     this.add
       .text(16, 16, "移動：方向鍵 / WASD", {
@@ -24,7 +33,8 @@ export class WorldScene extends Phaser.Scene {
         fontSize: "16px",
         color: "#ffffff",
       })
-      .setScrollFactor(0);
+      .setScrollFactor(0)
+      .setDepth(10);
   }
 
   update(): void {
