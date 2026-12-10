@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>跑跑曾老師 - 重製版</title>
+  <style>
+    /* 重置基本樣式，讓遊戲畫面填滿並置中 */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0f172a;
+      /* 深色背景，避免載入時白光閃爍 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      /* 隱藏捲軸 */
+    }
+
+    /* 確保 Phaser 插入的 canvas 不會有預設留白 */
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Phaser 會把遊戲畫布注入到這個 div 裡面 -->
+  <div id="app"></div>
+
+  <!-- Vite 的進入點 -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
